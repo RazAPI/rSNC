@@ -110,6 +110,30 @@ export interface TamperService
    IsWrapped(Call: Callback): boolean;
 }
 
+// [rSNC::Services::ScriptService]
+// All-round LocalScript/ModuleScript/Script checker
+export interface ScriptService
+{
+   // [rSNC::Services::ScriptService::Classes]
+   // Class names that count as scripts
+   Classes: { [ClassName: string]: true };
+
+   // [rSNC::Services::ScriptService::Client]
+   Client: Enum.RunContext;
+
+   // [rSNC::Services::ScriptService::GetScriptContext]
+   // Returns the RunContext of a Script. Anything that is returned that isn't RunContext is an error message.
+   GetScriptContext(Script: Instance): Enum.RunContext | "INVALID_SCRIPT_CAPABILITIES" | number;
+
+   // [rSNC::Services::ScriptService::IsClient]
+   // Whether a Script runs on the client (assumed true if unreadable), nothing for non-scripts.
+   IsClient(Script: unknown): boolean | undefined;
+
+   // [rSNC::Services::ScriptService::ZwFindObject]
+   // Whether ObjectNeeded is a descendant of ToObject. Filters Instances, not scripts
+   ZwFindObject(ToObject: Instance, ObjectNeeded: Instance): boolean | undefined;
+}
+
 // [rSNC::Services::ElementService]
 // Properties here, not methods: these are called with "." in Luau
 export interface ElementService
